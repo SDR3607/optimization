@@ -18,7 +18,7 @@ int tile_deltas_offset(void) {
 
 int tile_checksum_offset(void) {
     int end_of_deltas = tile_deltas_offset() + (int)(TILE_LANES * sizeof(short));
-    int rem = end_of_deltas % (int)sizeof(short);
+    int rem = end_of_deltas % (int)sizeof(int);
     return rem == 0 ? end_of_deltas : end_of_deltas + ((int)sizeof(int) - rem);
 }
 

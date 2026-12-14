@@ -39,7 +39,7 @@ int cache_find_line(const Cache *cache, int line_number) {
 int choose_fifo(const Cache *cache) {
     int victim = 0;
     for (int i = 1; i < cache->capacity; i++) {
-        if (cache->lines[i].inserted_at < cache->lines[victim].last_used_at) {
+        if (cache->lines[i].inserted_at < cache->lines[victim].inserted_at) {
             victim = i;
         }
     }
@@ -89,7 +89,7 @@ void cache_access(Cache *cache, int byte_address, int is_write) {
                 }
             }
 
-            if (target != -1) {
+            if (target == -1) {
                 if (cache->replacement_policy == REPLACEMENT_FIFO) {
                     target = choose_fifo(cache);
                 } else if (cache->replacement_policy == REPLACEMENT_LRU) {

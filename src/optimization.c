@@ -5,16 +5,16 @@ long process_grid_locality(Tile grid[][GRID_COLS], int rows) {
 
     for (int r = 0; r < rows; r++) {
         for (int c = 0; c < GRID_COLS; c++) {
-            Tile tile = grid[r][c];
+            Tile *tile = &grid[r][c];
             int sum = 0;
 
             for (int lane = 0; lane < TILE_LANES; lane++) {
-                short updated = (short) (tile.values[lane] + tile.deltas[lane]);
-                tile.values[lane] = updated;
+                short updated = (short) (tile->values[lane] + tile->deltas[lane]);
+                tile->values[lane] = updated;
                 sum += updated;
             }
-            tile.checksum = sum;
-            tile.dirty = 1;
+            tile->checksum = sum;
+            tile->dirty = 1;
             total += sum;
         }
     }
@@ -44,13 +44,13 @@ long process_grid_optimized(Tile grid[][GRID_COLS], int rows) {
 
     for (int r = 0; r < rows; r++) {
         for (int c = 0; c < GRID_COLS; c++) {
-            Tile tile = grid[r][c];
+            Tile *tile = &grid[r][c];
 
-            add_values_simd(tile.values, tile.deltas);
-            int sum = sum_values_unrolled(tile.values);
+            add_values_simd(tile->values, tile->deltas);
+            int sum = sum_values_unrolled(tile->values);
 
-            tile.checksum = sum;
-            tile.dirty = 1;
+            tile->checksum = sum;
+            tile->dirty = 1;
             total += sum;
         }
     }

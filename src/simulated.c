@@ -18,7 +18,7 @@ void process_grid_optimized_simulated(Tile *grid,
 
                 short updated = (short) (val + delta);
 
-                cache_access(cache, (int)value_byte_offset(r, c, lane, columns), 0);
+                cache_access(cache, (int)value_byte_offset(r, c, lane, columns), 1);
                 tile->values[lane] = updated;
 
                 sum += updated;
